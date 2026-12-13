@@ -14,7 +14,6 @@ const musicMistake = new Audio('media/sounds/mistake_seagull.mp3');
 const musicScore = new Audio('media/sounds/point_coconut.mp3');
 musicMistake.loop = false;
 musicMistake.volume = 0.5;
-
 musicScore.loop = false;
 musicScore.volume = 0.5;
 

@@ -1,7 +1,7 @@
 export const helpTeasingMessages = [
-  'Czy chlebek się poddaje? <img src="media/images/chlebek.png">',
+  'Are you giving up?',
 ];
 
 export const retryMessage = [
-  'Chcesz zacząć od nowa?'
+  'Do you want to start over?'
 ]

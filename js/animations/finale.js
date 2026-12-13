@@ -23,7 +23,7 @@ const SEAGULL_SVG = `
   <path d="M50,47 C58,46 66,48 72,51" stroke="#b5bdc4" stroke-width="1.4" fill="none" stroke-linecap="round"/>
 </svg>`;
 
-export function sneakySeagull(message = "Co, spodobało się?", { stay = 2600 } = {}) {
+export function sneakySeagull(message = "I see you liked it.", { stay = 2600 } = {}) {
     const size = Math.min(window.innerWidth * 0.42, 260);
 
     const box = document.createElement("div");
@@ -88,7 +88,7 @@ export function sneakySeagull(message = "Co, spodobało się?", { stay = 2600 } 
     })();
 }
 
-export function partyScreen(message = "Idź świętować") {
+export function partyScreen(message = "Congrats") {
     const overlay = document.createElement("div");
     Object.assign(overlay.style, {
         position: "fixed",

@@ -63,9 +63,9 @@ function endGame() {
         clearAll();
         restartGame();
     }).then(() => {
-        openModal("Chlebek przegrał, ale kokosy były pyszne 🥥", [
-            { label: "Jeszcze raz", onClick: () => { } },
-            { label: "Wystarczy, Rysiu", onClick: () => { } },
+        openModal("You lost, coconuts won 🥥", [
+            { label: "I want to try again.", onClick: () => { } },
+            { label: "Okay, I'm done", onClick: () => { } },
         ]);
     });
 }
@@ -73,18 +73,18 @@ function endGame() {
 document.addEventListener("game-over", endGame);
 
 function winGame() {
-    openModal("Chlebek wygrał! 🍞", [
+    openModal("Congrats, you won! Do you want another round?", [
         {
-            label: "New round",
+            label: "Yes!",
             onClick: () =>
                 washAway(() => {
                     loadPuzzle(state.difficulty); // new puzzle, same difficulty
                     restartGame(); // rebuilds the board, resets score/errors/progress
-                }).then(() => sneakySeagull("Co, spodobało się?")),
+                }).then(() => sneakySeagull("I see you liked it")),
         },
         {
-            label: "Nie, wystarczy",
-            onClick: () => partyScreen("Idź świętować"),
+            label: "No, I'm done",
+            onClick: () => partyScreen("Bye, thanks for playing"),
         },
     ]);
 }
@@ -114,7 +114,7 @@ export function bindControls() {
     document.getElementById("erase").addEventListener("click", () => {
         openModal(retryMessage[0], [
             {
-                label: "Tak",
+                label: "Yes",
                 onClick: () =>
                     washAway(() => {
                         clearAll();
@@ -122,7 +122,7 @@ export function bindControls() {
                     }),
             },
             {
-                label: "Nie, walczę dalej",
+                label: "No, I keep going",
                 onClick: () => { },
             },
         ]);
@@ -132,11 +132,11 @@ export function bindControls() {
     document.getElementById("help").addEventListener("click", () => {
         openModal(helpTeasingMessages[0], [
             {
-                label: "Tak, chlebek nie da rady",
+                label: "Yes, I'm giving up",
                 onClick: giveUp,
             },
             {
-                label: "Nie, walczę dalej i chcę wskazówkę",
+                label: "No, I keep going and I need a hint",
                 onClick: giveHint,
             },
         ]);
@@ -174,8 +174,8 @@ export function bindControls() {
         musicBtn.classList.toggle("tool-active", !muted);
 
         musicIcon.src = muted
-            ? "media/images/newTools/silent-mode.png"
-            : "media/images/newTools/music.svg";
+            ? "media/images/tools/silent-mode.png"
+            : "media/images/tools/music.svg";
 
         musicBtn.dataset.tooltip = muted ? "music off" : "music on";
         musicBtn.setAttribute(

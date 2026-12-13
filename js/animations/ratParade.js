@@ -108,32 +108,8 @@ export async function ratParade({
     zIndex: "1",
   });
 
-  const caption = document.createElement("div");
-
-  Object.assign(caption.style, {
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: `${u * 2}px`,
-  });
-
-  const text = document.createElement("span");
-  text.textContent = "Nieźle jak na chlebka";
-
-  const img = document.createElement("img");
-  img.src = "media/images/chlebek.png";
-  img.alt = "";
-
-  Object.assign(img.style, {
-    height: `${u * 8}px`,
-    width: "auto",
-    objectFit: "contain",
-  });
-
-  caption.append(text, img);
-
   const title = document.createElement("div");
-  title.textContent = "100 LAT";
+  title.textContent = "Rats are proud of you!";
 
   Object.assign(title.style, {
     fontFamily: FONT,
@@ -143,7 +119,7 @@ export async function ratParade({
     color: "#000",
   });
 
-  messageBox.append(caption, title);
+  messageBox.append(title);
 
   const rats = document.createElement("div");
 

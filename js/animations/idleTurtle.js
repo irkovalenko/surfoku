@@ -50,7 +50,7 @@ export function initIdleTurtle({
 
         turtle.innerHTML = `
     <div class="message-box">
-        Coś wolno Ci idzie ...
+        You are so slow ...
     </div>
     <span class="turtle-emoji">🐢</span>
 `;

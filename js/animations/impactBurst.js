@@ -1,4 +1,4 @@
-const WORDS = ["AUCH!", "BAM!", "TOK!", "ŁUP!"];
+const WORDS = ["AUCH!", "BAM!", "BOOM!"];
 
 function starPoints(spikes = 12, outer = 48, inner = 28) {
   const pts = [];
