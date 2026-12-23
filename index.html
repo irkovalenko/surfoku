@@ -12,12 +12,26 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
     <script type="module" src="js/main.js"></script>
   </head>
 
   <body>
-    <div id="bg-animation" aria-hidden="true"></div>
+    <div id="bg-animation" aria-hidden="true">
+      <div id="sudokubgnew_hype_container">
+        <script>
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            window.HYPE_eventListeners = window.HYPE_eventListeners || [];
+            window.HYPE_eventListeners.push({
+              type: "HypeSceneLoad",
+              callback: (hype) => {
+                setTimeout(() => hype.pauseTimelineNamed("Main Timeline"), 0);
+              },
+            });
+          }
+        </script>
+        <script src="sudoku_bg_new.hyperesources/sudokubgnew_hype_generated_script.js"></script>
+      </div>
+    </div>
     <div class="panel">
       <div class="stat dropdown">
         <span class="stat-label">Difficulty</span>
@@ -70,23 +84,25 @@
       </div>
     </div>
 
-    <div id="board"></div>
+    <div id="board-area">
+      <div id="board"></div>
+    </div>
 
     <div id="tools">
       <button id="erase" data-tooltip="clear all">
-        <img src="media/images/tools/clear-all.png" class="tool-icon" />
+        <img src="media/images/newTools/clear-all.png" class="tool-icon" />
       </button>
       <button id="undo" data-tooltip="undo">
-        <img src="media/images/tools/undo.png" class="tool-icon" />
+        <img src="media/images/newTools/undo.png" class="tool-icon" />
       </button>
       <button id="notes" data-tooltip="notes">
-        <img src="media/images/tools/notes.png" class="tool-icon" />
+        <img src="media/images/newTools/notes.png" class="tool-icon" />
       </button>
       <button id="help" data-tooltip="help">
-        <img src="media/images/tools/help.svg" class="tool-icon" />
+        <img src="media/images/newTools/help.svg" class="tool-icon" />
       </button>
       <button id="music" data-tooltip="music">
-        <img src="media/images/tools/music.svg" class="tool-icon" />
+        <img src="media/images/newTools/music.svg" class="tool-icon" />
       </button>
     </div>
 
