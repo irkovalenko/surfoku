@@ -38,10 +38,10 @@ body {
 }
 
 #sudokubg_hype_container {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
 }
 
 #bg-animation svg {
@@ -146,12 +146,12 @@ body::after {
 }
 
 #rat-parade-blur {
-  position: fixed;
-  inset: 0;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  z-index: 9998;
-  pointer-events: none;
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 9998;
+    pointer-events: none;
 }
 
 .tile {
@@ -510,21 +510,19 @@ body::after {
 }
 
 .steps::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 100%;
-  translate: 0 -50%;
-  border-radius: 999px;
-  opacity: 0.70;
-  background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.95),
-        rgba(207, 198, 232, 0.95),
-        rgba(183, 174, 218, 0.95)
-    );
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 100%;
+    translate: 0 -50%;
+    border-radius: 999px;
+    opacity: 0.70;
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, 0.95),
+            rgba(207, 198, 232, 0.95),
+            rgba(183, 174, 218, 0.95));
 }
 
 .steps-line {
@@ -564,7 +562,7 @@ body::after {
 
     color: transparent;
     text-shadow: 0 0 0 rgba(40, 60, 70, 0.4);
-     box-shadow:
+    box-shadow:
         inset 0 0 0 2px rgba(255, 255, 255, 0.45),
         0 0 12px 3px rgba(98, 199, 195, 0.45);
     transition: scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.3s;
@@ -578,27 +576,46 @@ body::after {
     background: url(media/images/bubble.png) 50% 12.5% / 106% auto no-repeat;
 }
 
-.node[data-at="0"]   { left: 0; }
-.node[data-at="25"]  { left: 25%; }
-.node[data-at="50"]  { left: 50%; }
-.node[data-at="75"]  { left: 75%; }
-.node[data-at="100"] { left: 100%; }
+.node[data-at="0"] {
+    left: 0;
+}
+
+.node[data-at="25"] {
+    left: 25%;
+}
+
+.node[data-at="50"] {
+    left: 50%;
+}
+
+.node[data-at="75"] {
+    left: 75%;
+}
+
+.node[data-at="100"] {
+    left: 100%;
+}
 
 .node.reached {
-  color: #000;
-  text-shadow: none;
-  box-shadow: 0 0 18px 6px rgba(98, 199, 195, 0.75);
-  animation: node-pop 0.7s ease-out;
+    color: #000;
+    text-shadow: none;
+    box-shadow: 0 0 18px 6px rgba(98, 199, 195, 0.75);
+    animation: node-pop 0.7s ease-out;
 }
 
 .node.reached:not(:has(~ .reached)),
 .steps:not(:has(.reached)) .node[data-at="0"] {
-  scale: 1.2;
+    scale: 1.2;
 }
 
 @keyframes node-pop {
-  from { scale: 1; }
-  40%  { scale: 1.6; }
+    from {
+        scale: 1;
+    }
+
+    40% {
+        scale: 1.6;
+    }
 }
 
 @keyframes modal-fade {
